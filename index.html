@@ -569,7 +569,7 @@
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="품목 상세">
     <div id="sheetBody"></div>
     <div class="sheet-links" id="sheetLinks" hidden>
-      <a class="btn" href="https://smartstore.naver.com/bikeingnet">바이킹넷 스토어</a>
+      <a class="btn" id="bkLink" href="https://smartstore.naver.com/bikeingnet" target="_blank" rel="noopener">바이킹넷 스토어</a>
     </div>
   </div>
 </div>
@@ -1562,7 +1562,7 @@
     if (it.bk) {
       rows.push(['바이킹넷 상품명', esc(it.bnm)]);
       var bstat = (it.bst === 'OUTOFSTOCK' ? '품절' : '판매중') + (it.bsl != null ? ' · ' + fmt(it.bsl) + '원' : '');
-      var blink = it.burl ? '<br><span class="bk-hint">품번을 길게 눌러 복사한 뒤 아래 바이킹넷 스토어에서 검색하세요</span>' : '';
+      var blink = it.burl ? '<br><span class="bk-hint">아래 버튼으로 해당 상품페이지가 바로 열려요</span>' : '';
       rows.push(['바이킹넷 상태', bstat + blink]);
     }
     if (it.nt) rows.push(['부품 참고', esc(it.nt)]);
@@ -1596,7 +1596,19 @@
         '<button type="button" class="btn wide" data-rack-btn="' + esc(it.r) + '" data-rack-floor="' + esc(it._fl) + '">' + glyph('map-pin', 18) + '<span>약도에서 보기</span></button>' +
       '</div>';
     $('#sheetBack').hidden = false;
-    if (sl) sl.hidden = false;
+    if (sl) {
+      var bkLink = document.getElementById('bkLink');
+      if (bkLink) {
+        if (it.burl) {
+          bkLink.href = it.burl;
+          bkLink.textContent = '바이킹넷 상품페이지';
+        } else {
+          bkLink.href = 'https://smartstore.naver.com/bikeingnet';
+          bkLink.textContent = '바이킹넷 스토어';
+        }
+      }
+      sl.hidden = false;
+    }
     $('#sheet').scrollTop = 0;
     document.body.style.overflow = 'hidden';
     try { history.pushState({ w1fSheet: id }, ''); } catch(_) {}
